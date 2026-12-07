@@ -8,6 +8,89 @@
 @tailwind utilities;
 
 @layer base {
+    :root,
+    [data-theme='dark'] {
+        --color-primary: 11 11 11;
+        --color-primary-50: 26 26 26;
+        --color-primary-100: 21 21 21;
+        --color-primary-200: 17 17 17;
+        --color-primary-300: 13 13 13;
+        --color-primary-500: 8 8 8;
+        --color-accent: 58 58 58;
+        --color-accent-light: 74 74 74;
+        --color-accent-lighter: 90 90 90;
+        --color-accent-dark: 42 42 42;
+        --color-accent-darker: 26 26 26;
+        --color-graphite: 45 45 45;
+        --color-graphite-light: 61 61 61;
+        --color-graphite-dark: 29 29 29;
+        --color-slate: 112 128 144;
+        --color-slate-light: 120 144 160;
+        --color-slate-dark: 96 112 128;
+        --color-silver: 168 168 168;
+        --color-silver-muted: 136 136 136;
+        --color-silver-light: 200 200 200;
+        --color-text-primary: 255 255 255;
+        --color-text-secondary: 160 160 160;
+        --color-text-muted: 106 106 106;
+        --color-text-accent: 136 136 136;
+        --color-border: 42 42 42;
+        --color-border-light: 58 58 58;
+        --color-border-dark: 26 26 26;
+
+        --glass-card-bg: rgba(26, 26, 26, 0.6);
+        --glass-card-border: rgba(255, 255, 255, 0.1);
+        --glass-card-shadow: 0 0 20px rgba(112, 128, 144, 0.1), 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        --glass-card-hover-border: rgba(112, 128, 144, 0.3);
+        --glass-card-hover-shadow: 0 0 30px rgba(112, 128, 144, 0.2), 0 12px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        --btn-primary-bg: linear-gradient(135deg, rgba(112, 128, 144, 0.22), rgba(168, 168, 168, 0.15));
+        --btn-primary-text: #ffffff;
+        --nav-pill-bg: rgba(14, 15, 18, 0.92);
+        --bg-shape-color: rgba(120, 120, 130, 0.6);
+        --bg-vignette-edge: rgba(11, 11, 11, 0.35);
+    }
+
+    [data-theme='light'] {
+        --color-primary: 245 246 248;
+        --color-primary-50: 255 255 255;
+        --color-primary-100: 237 240 245;
+        --color-primary-200: 228 232 239;
+        --color-primary-300: 220 225 234;
+        --color-primary-500: 210 216 226;
+        --color-accent: 214 220 228;
+        --color-accent-light: 226 231 238;
+        --color-accent-lighter: 236 240 245;
+        --color-accent-dark: 198 206 216;
+        --color-accent-darker: 232 236 242;
+        --color-graphite: 226 230 237;
+        --color-graphite-light: 235 239 245;
+        --color-graphite-dark: 208 214 224;
+        --color-slate: 86 104 122;
+        --color-slate-light: 112 128 144;
+        --color-slate-dark: 66 82 98;
+        --color-silver: 71 85 105;
+        --color-silver-muted: 100 116 139;
+        --color-silver-light: 30 41 59;
+        --color-text-primary: 17 24 39;
+        --color-text-secondary: 71 85 105;
+        --color-text-muted: 100 116 139;
+        --color-text-accent: 86 104 122;
+        --color-border: 214 220 229;
+        --color-border-light: 192 201 214;
+        --color-border-dark: 228 233 240;
+
+        --glass-card-bg: rgba(255, 255, 255, 0.78);
+        --glass-card-border: rgba(112, 128, 144, 0.22);
+        --glass-card-shadow: 0 4px 24px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        --glass-card-hover-border: rgba(92, 108, 124, 0.42);
+        --glass-card-hover-shadow: 0 12px 32px rgba(15, 23, 42, 0.1), 0 0 24px rgba(112, 128, 144, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        --btn-primary-bg: linear-gradient(135deg, rgba(92, 108, 124, 0.95), rgba(112, 128, 144, 0.9));
+        --btn-primary-text: #ffffff;
+        --nav-pill-bg: rgba(245, 246, 248, 0.94);
+        --bg-shape-color: rgba(112, 128, 144, 0.35);
+        --bg-vignette-edge: rgba(215, 222, 232, 0.45);
+    }
+
     * {
         @apply box-border;
     }
@@ -21,6 +104,7 @@
         @apply bg-primary text-text-primary font-sans antialiased;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     ::selection {
@@ -68,9 +152,9 @@
 
     .btn-primary {
         @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-primary glass-card glass-card-hover;
-        background: linear-gradient(135deg, rgba(112, 128, 144, 0.2), rgba(168, 168, 168, 0.15));
-        color: white;
-        border-color: rgba(112, 128, 144, 0.3);
+        background: var(--btn-primary-bg);
+        color: var(--btn-primary-text);
+        border-color: rgba(112, 128, 144, 0.35);
     }
 
     .btn-primary:hover {
@@ -111,7 +195,7 @@
     }
 
     .gradient-text {
-        @apply bg-gradient-to-r from-white via-silver to-slate bg-clip-text text-transparent;
+        @apply bg-gradient-to-r from-text-primary via-silver to-slate bg-clip-text text-transparent;
     }
 
     .text-gradient-subtle {
@@ -119,7 +203,7 @@
     }
 
     .glass-effect {
-        @apply bg-primary-50/80 backdrop-blur-xl border border-border/50;
+        @apply bg-primary-50/80 backdrop-blur-xl border-b border-border/60;
     }
 
     .glass-morph {
@@ -167,20 +251,89 @@
     }
 
     .glass-card {
-        background: rgba(26, 26, 26, 0.6);
+        background: var(--glass-card-bg);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: 0 0 20px rgba(112, 128, 144, 0.1),
-            0 8px 32px rgba(0, 0, 0, 0.4),
-            inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--glass-card-border);
+        box-shadow: var(--glass-card-shadow);
+        transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .glass-card-hover:hover {
-        border-color: rgba(112, 128, 144, 0.3);
-        box-shadow: 0 0 30px rgba(112, 128, 144, 0.2),
-            0 12px 40px rgba(0, 0, 0, 0.5),
-            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        border-color: var(--glass-card-hover-border);
+        box-shadow: var(--glass-card-hover-shadow);
+    }
+
+    /* Header navigation infinite rotating border */
+    .nav-link-pill {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        padding: 1.25px;
+        overflow: hidden;
+        transition: transform 0.2s ease, color 0.3s ease;
+    }
+
+    .nav-link-pill::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 240%;
+        aspect-ratio: 1;
+        background: conic-gradient(
+            from 0deg,
+            transparent 0deg,
+            transparent 265deg,
+            rgb(var(--color-slate) / 0.45) 310deg,
+            rgb(var(--color-slate-light) / 0.95) 340deg,
+            rgb(var(--color-text-primary) / 0.85) 354deg,
+            transparent 360deg
+        );
+        transform: translate(-50%, -50%) rotate(0deg);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+        animation: navBorderSpin 3.6s linear infinite;
+        will-change: transform;
+    }
+
+    .nav-link-pill-active::before {
+        opacity: 1;
+    }
+
+    .nav-link-pill-inner {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.375rem 0.9rem;
+        border-radius: 9999px;
+        background-color: transparent;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .nav-link-pill-active .nav-link-pill-inner {
+        background-color: var(--nav-pill-bg);
+    }
+
+    @keyframes navBorderSpin {
+        from {
+            transform: translate(-50%, -50%) rotate(0deg);
+        }
+        to {
+            transform: translate(-50%, -50%) rotate(360deg);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .nav-link-pill::before {
+            animation: none;
+            background: rgb(var(--color-slate) / 0.55);
+        }
     }
 
     .noise-overlay {

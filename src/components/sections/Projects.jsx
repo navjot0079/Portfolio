@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import {
     HiArrowRight, HiExternalLink, HiCode, HiAcademicCap,
-    HiChip, HiChevronDown, HiArrowLeft, HiX
+    HiChip, HiChevronDown, HiArrowLeft, HiX, HiPhotograph
 } from 'react-icons/hi'
 import { FaGithub } from 'react-icons/fa'
 import {
@@ -13,6 +13,7 @@ import {
     SiVite, SiFramer
 } from 'react-icons/si'
 import { projects, certificates, techStackItems } from '../../data/config'
+import { TiltCard } from '../ui'
 
 const techIconMap = {
     'HTML': SiHtml5,
@@ -43,39 +44,103 @@ const tabs = [
     { id: 'techstack', label: 'Tech Stack', icon: HiChip },
 ]
 
-const ProjectCard = ({ project, onDetails, index }) => (
-    <motion.article
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: index * 0.1, duration: 0.6 }}
-        whileHover={{ y: -5 }}
-        className="card group"
-    >
-        <h3 className="text-lg font-semibold text-text-primary mb-2 group-hover:text-slate transition-colors duration-300">
-            {project.title}
-        </h3>
-        <p className="text-sm text-text-secondary mb-6 line-clamp-2">
-            {project.shortDescription}
-        </p>
-        <div className="flex items-center justify-between mt-auto">
-            <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-slate hover:text-slate-light transition-colors duration-300"
-                onClick={(e) => e.stopPropagation()}
-            >
-                Live Demo <HiExternalLink className="w-4 h-4" />
-            </a>
-            <button
+const ProjectCard = ({ project, onDetails, index }) => {
+    const [imageError, setImageError] = useState(false)
+    const hasImage = Boolean(project.image) && !imageError
+
+    return (
+        <motion.article
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.1, duration: 0.6 }}
+            className="h-full"
+        >
+            <TiltCard
+                className="card group overflow-hidden cursor-pointer"
+                maxTilt={7}
+                hoverLift={-8}
                 onClick={() => onDetails(project)}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-text-muted hover:text-text-primary transition-colors duration-300"
             >
-                Details <HiArrowRight className="w-4 h-4" />
-            </button>
-        </div>
-    </motion.article>
-)
+                {/* Project Image / Preview Space */}
+                <div
+                    style={{ transform: 'translateZ(20px)' }}
+                    className="relative w-full aspect-video rounded-xl overflow-hidden mb-5 border border-border/60 bg-primary-100/60"
+                >
+                    {hasImage ? (
+                        <img
+                            src={project.image}
+                            alt={project.title}
+                            onError={() => setImageError(true)}
+                            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                        />
+                    ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center relative bg-gradient-to-br from-primary-50 via-accent-darker/40 to-primary-100">
+                            {/* Subtle animated background grid */}
+                            <div
+                                className="absolute inset-0 opacity-20 group-hover:opacity-35 transition-opacity duration-500"
+                                style={{
+                                    backgroundImage:
+                                        'radial-gradient(circle at 1px 1px, rgba(148,163,184,0.35) 1px, transparent 0)',
+                                    backgroundSize: '18px 18px',
+                                }}
+                            />
+                            {/* Floating glow orb */}
+                            <div className="absolute w-24 h-24 rounded-full bg-slate/15 blur-2xl group-hover:scale-150 group-hover:bg-slate/25 transition-all duration-700" />
+                            <div className="relative z-10 flex flex-col items-center gap-2 transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-110">
+                                <div className="w-11 h-11 rounded-xl bg-accent-darker/80 border border-border flex items-center justify-center shadow-lg group-hover:border-slate/50 transition-colors duration-300">
+                                    <HiPhotograph className="w-5 h-5 text-slate group-hover:text-text-primary transition-colors duration-300" />
+                                </div>
+                                <span className="text-[11px] font-mono uppercase tracking-wider text-text-muted group-hover:text-text-secondary transition-colors duration-300">
+                                    {project.title}
+                                </span>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Hover gradient overlay + shine sweep */}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+
+                    {/* Floating badge on hover */}
+                    <div className="pointer-events-none absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-primary/80 backdrop-blur-md border border-border/80 text-[11px] font-medium text-text-primary opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                        View Details
+                    </div>
+                </div>
+
+                {/* Title & Description */}
+                <div style={{ transform: 'translateZ(26px)' }} className="flex-1 flex flex-col">
+                    <h3 className="text-lg font-semibold text-text-primary mb-2 group-hover:text-slate transition-colors duration-300">
+                        {project.title}
+                    </h3>
+                    <p className="text-sm text-text-secondary mb-6 line-clamp-2">
+                        {project.shortDescription}
+                    </p>
+                    <div className="flex items-center justify-between mt-auto pt-2 border-t border-border/40">
+                        <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate hover:text-slate-light transition-colors duration-300"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            Live Demo <HiExternalLink className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </a>
+                        <button
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation()
+                                onDetails(project)
+                            }}
+                            className="inline-flex items-center gap-1.5 text-sm font-medium text-text-muted hover:text-text-primary transition-colors duration-300"
+                        >
+                            Details <HiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                        </button>
+                    </div>
+                </div>
+            </TiltCard>
+        </motion.article>
+    )
+}
 
 const CertificateCard = ({ certificate, index, onView }) => (
     <motion.div
@@ -141,6 +206,7 @@ const TechStackGrid = () => (
 )
 
 const ProjectDetail = ({ project, onClose }) => {
+    const [imageError, setImageError] = useState(false)
     if (!project) return null
 
     return (
@@ -179,6 +245,16 @@ const ProjectDetail = ({ project, onClose }) => {
                     <div className="grid lg:grid-cols-5 gap-8">
                         {/* Left Column */}
                         <div className="lg:col-span-3">
+                            {project.image && !imageError && (
+                                <div className="w-full aspect-video rounded-2xl overflow-hidden border border-border mb-6 bg-primary-50">
+                                    <img
+                                        src={project.image}
+                                        alt={project.title}
+                                        onError={() => setImageError(true)}
+                                        className="w-full h-full object-cover"
+                                    />
+                                </div>
+                            )}
                             <h1 className="text-3xl sm:text-4xl font-bold text-text-primary mb-2">
                                 {project.title}
                             </h1>

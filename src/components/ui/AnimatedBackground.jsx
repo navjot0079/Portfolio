@@ -63,7 +63,7 @@ const AnimatedBackground = memo(({
                         style={{
                             animationDelay: shape.delay,
                             animationDuration: shape.duration,
-                            backgroundColor: 'rgba(120, 120, 130, 0.6)',
+                            backgroundColor: 'var(--bg-shape-color, rgba(120, 120, 130, 0.6))',
                             borderRadius: shape.type === 'triangle' ? '0' : '15%',
                             filter: 'blur(2px)',
                         }}
@@ -89,7 +89,7 @@ const AnimatedBackground = memo(({
             <div
                 className="absolute inset-0 pointer-events-none"
                 style={{
-                    background: 'radial-gradient(ellipse at center, transparent 0%, rgba(11,11,11,0.3) 100%)',
+                    background: 'radial-gradient(ellipse at center, transparent 0%, var(--bg-vignette-edge, rgba(11,11,11,0.3)) 100%)',
                 }}
             />
         </div>

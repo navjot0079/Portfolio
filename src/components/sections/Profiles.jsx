@@ -58,7 +58,7 @@ const ProfileCard = ({ profile, index }) => {
 
                 {/* Content */}
                 <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold text-text-primary group-hover:text-white transition-colors duration-300">
+                    <h3 className="font-semibold text-text-primary group-hover:text-slate transition-colors duration-300">
                         {profile.name}
                     </h3>
                     <p className="text-sm text-slate truncate">{profile.username}</p>

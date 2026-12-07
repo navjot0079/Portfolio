@@ -4,6 +4,7 @@ import { useInView } from 'react-intersection-observer'
 import { HiPaperAirplane, HiCheck, HiExclamation } from 'react-icons/hi'
 import emailjs from '@emailjs/browser'
 import { emailjsConfig } from '../../data/config'
+import { ParticleSphere } from '../ui'
 
 const Contact = () => {
     const [formData, setFormData] = useState({
@@ -147,13 +148,14 @@ const Contact = () => {
                     </p>
                 </motion.div>
 
-                <div className="max-w-2xl">
-                    {/* Contact Form */}
-                    <motion.form
-                        variants={itemVariants}
-                        onSubmit={handleSubmit}
-                        className="space-y-6"
-                    >
+                <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <div className="lg:col-span-7 max-w-2xl">
+                        {/* Contact Form */}
+                        <motion.form
+                            variants={itemVariants}
+                            onSubmit={handleSubmit}
+                            className="space-y-6"
+                        >
                         {/* Name Field */}
                         <div>
                             <label htmlFor="name" className="sr-only">
@@ -342,6 +344,15 @@ const Contact = () => {
                                 Twitter
                             </a>
                         </div>
+                    </motion.div>
+                </div>
+
+                    {/* Interactive Hollow Pixel-Particle Sphere */}
+                    <motion.div
+                        variants={itemVariants}
+                        className="lg:col-span-5 flex items-center justify-center"
+                    >
+                        <ParticleSphere />
                     </motion.div>
                 </div>
             </motion.div>
